@@ -1,0 +1,49 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36930.0 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LunchPicker.Domain", "LunchPicker.Domain\LunchPicker.Domain.csproj", "{12836642-87EB-406F-B01B-74E095B5EB31}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LunchPicker.Application", "LunchPicker.Application\LunchPicker.Application.csproj", "{CD7745FA-59E6-40AD-BAAC-083F2A2DA3CC}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LunchPicker.Infrastructure", "LunchPicker.Infrastructure\LunchPicker.Infrastructure.csproj", "{2E7F9CCA-F0A4-4590-9C6C-F106C1D3C5B0}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LunchPicker.API", "LunchPicker.API\LunchPicker.API.csproj", "{989E2E10-8844-4EA7-B8FA-E45FBCFF94C6}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LunchPicker.Web", "LunchPicker.Web\LunchPicker.Web.csproj", "{B4EB3D6C-6836-4338-8281-3CB1EE4AA637}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{12836642-87EB-406F-B01B-74E095B5EB31}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{12836642-87EB-406F-B01B-74E095B5EB31}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{12836642-87EB-406F-B01B-74E095B5EB31}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{12836642-87EB-406F-B01B-74E095B5EB31}.Release|Any CPU.Build.0 = Release|Any CPU
+		{CD7745FA-59E6-40AD-BAAC-083F2A2DA3CC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CD7745FA-59E6-40AD-BAAC-083F2A2DA3CC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CD7745FA-59E6-40AD-BAAC-083F2A2DA3CC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CD7745FA-59E6-40AD-BAAC-083F2A2DA3CC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2E7F9CCA-F0A4-4590-9C6C-F106C1D3C5B0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2E7F9CCA-F0A4-4590-9C6C-F106C1D3C5B0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2E7F9CCA-F0A4-4590-9C6C-F106C1D3C5B0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2E7F9CCA-F0A4-4590-9C6C-F106C1D3C5B0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{989E2E10-8844-4EA7-B8FA-E45FBCFF94C6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{989E2E10-8844-4EA7-B8FA-E45FBCFF94C6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{989E2E10-8844-4EA7-B8FA-E45FBCFF94C6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{989E2E10-8844-4EA7-B8FA-E45FBCFF94C6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B4EB3D6C-6836-4338-8281-3CB1EE4AA637}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B4EB3D6C-6836-4338-8281-3CB1EE4AA637}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B4EB3D6C-6836-4338-8281-3CB1EE4AA637}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B4EB3D6C-6836-4338-8281-3CB1EE4AA637}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {55812090-7B44-40B7-BDB0-F2D70089BA97}
+	EndGlobalSection
+EndGlobal
