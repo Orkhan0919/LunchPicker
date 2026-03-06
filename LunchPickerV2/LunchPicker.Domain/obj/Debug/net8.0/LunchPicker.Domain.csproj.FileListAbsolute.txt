@@ -1,11 +1,23 @@
-C:\Users\user\Desktop\Lunch Picker\LunchPickerV2\LunchPicker.Domain\bin\Debug\net8.0\LunchPicker.Domain.deps.json
-C:\Users\user\Desktop\Lunch Picker\LunchPickerV2\LunchPicker.Domain\bin\Debug\net8.0\LunchPicker.Domain.dll
-C:\Users\user\Desktop\Lunch Picker\LunchPickerV2\LunchPicker.Domain\bin\Debug\net8.0\LunchPicker.Domain.pdb
-C:\Users\user\Desktop\Lunch Picker\LunchPickerV2\LunchPicker.Domain\obj\Debug\net8.0\LunchPicker.Domain.GeneratedMSBuildEditorConfig.editorconfig
-C:\Users\user\Desktop\Lunch Picker\LunchPickerV2\LunchPicker.Domain\obj\Debug\net8.0\LunchPicker.Domain.AssemblyInfoInputs.cache
-C:\Users\user\Desktop\Lunch Picker\LunchPickerV2\LunchPicker.Domain\obj\Debug\net8.0\LunchPicker.Domain.AssemblyInfo.cs
-C:\Users\user\Desktop\Lunch Picker\LunchPickerV2\LunchPicker.Domain\obj\Debug\net8.0\LunchPicker.Domain.csproj.CoreCompileInputs.cache
-C:\Users\user\Desktop\Lunch Picker\LunchPickerV2\LunchPicker.Domain\obj\Debug\net8.0\LunchPicker.Domain.dll
-C:\Users\user\Desktop\Lunch Picker\LunchPickerV2\LunchPicker.Domain\obj\Debug\net8.0\refint\LunchPicker.Domain.dll
-C:\Users\user\Desktop\Lunch Picker\LunchPickerV2\LunchPicker.Domain\obj\Debug\net8.0\LunchPicker.Domain.pdb
-C:\Users\user\Desktop\Lunch Picker\LunchPickerV2\LunchPicker.Domain\obj\Debug\net8.0\ref\LunchPicker.Domain.dll
+C:/Users/user/Desktop/Lunch Picker/LunchPickerV2/LunchPicker.Domain/bin/Debug/net8.0/LunchPicker.Domain.deps.json
+C:/Users/user/Desktop/Lunch Picker/LunchPickerV2/LunchPicker.Domain/bin/Debug/net8.0/LunchPicker.Domain.dll
+C:/Users/user/Desktop/Lunch Picker/LunchPickerV2/LunchPicker.Domain/bin/Debug/net8.0/LunchPicker.Domain.pdb
+C:/Users/user/Desktop/Lunch Picker/LunchPickerV2/LunchPicker.Domain/obj/Debug/net8.0/LunchPicker.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:/Users/user/Desktop/Lunch Picker/LunchPickerV2/LunchPicker.Domain/obj/Debug/net8.0/LunchPicker.Domain.AssemblyInfoInputs.cache
+C:/Users/user/Desktop/Lunch Picker/LunchPickerV2/LunchPicker.Domain/obj/Debug/net8.0/LunchPicker.Domain.AssemblyInfo.cs
+C:/Users/user/Desktop/Lunch Picker/LunchPickerV2/LunchPicker.Domain/obj/Debug/net8.0/LunchPicker.Domain.csproj.CoreCompileInputs.cache
+C:/Users/user/Desktop/Lunch Picker/LunchPickerV2/LunchPicker.Domain/obj/Debug/net8.0/LunchPicker.Domain.dll
+C:/Users/user/Desktop/Lunch Picker/LunchPickerV2/LunchPicker.Domain/obj/Debug/net8.0/refint/LunchPicker.Domain.dll
+C:/Users/user/Desktop/Lunch Picker/LunchPickerV2/LunchPicker.Domain/obj/Debug/net8.0/LunchPicker.Domain.pdb
+C:/Users/user/Desktop/Lunch Picker/LunchPickerV2/LunchPicker.Domain/obj/Debug/net8.0/ref/LunchPicker.Domain.dll
+/home/potato/Lahiye/LunchPickerV2/LunchPicker.Domain/bin/Debug/net8.0/LunchPicker.Domain.deps.json
+/home/potato/Lahiye/LunchPickerV2/LunchPicker.Domain/bin/Debug/net8.0/LunchPicker.Domain.dll
+/home/potato/Lahiye/LunchPickerV2/LunchPicker.Domain/bin/Debug/net8.0/LunchPicker.Domain.pdb
+/home/potato/Lahiye/LunchPickerV2/LunchPicker.Domain/obj/Debug/net8.0/LunchPicker.Domain.GeneratedMSBuildEditorConfig.editorconfig
+/home/potato/Lahiye/LunchPickerV2/LunchPicker.Domain/obj/Debug/net8.0/LunchPicker.Domain.AssemblyInfoInputs.cache
+/home/potato/Lahiye/LunchPickerV2/LunchPicker.Domain/obj/Debug/net8.0/LunchPicker.Domain.AssemblyInfo.cs
+/home/potato/Lahiye/LunchPickerV2/LunchPicker.Domain/obj/Debug/net8.0/LunchPicker.Domain.csproj.CoreCompileInputs.cache
+/home/potato/Lahiye/LunchPickerV2/LunchPicker.Domain/obj/Debug/net8.0/LunchPicker.Domain.sourcelink.json
+/home/potato/Lahiye/LunchPickerV2/LunchPicker.Domain/obj/Debug/net8.0/LunchPicker.Domain.dll
+/home/potato/Lahiye/LunchPickerV2/LunchPicker.Domain/obj/Debug/net8.0/refint/LunchPicker.Domain.dll
+/home/potato/Lahiye/LunchPickerV2/LunchPicker.Domain/obj/Debug/net8.0/LunchPicker.Domain.pdb
+/home/potato/Lahiye/LunchPickerV2/LunchPicker.Domain/obj/Debug/net8.0/ref/LunchPicker.Domain.dll

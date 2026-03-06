@@ -1,8 +1,3 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using LunchPicker.Application.DTOs;
 using LunchPicker.Application.Interfaces;
 using LunchPicker.Domain.Entities;
@@ -18,28 +13,32 @@ namespace LunchPicker.Application.Services
 
         public DecisionEngine(DbContext db)
         {
-            _db = db;
+            _db = db ?? throw new ArgumentNullException(nameof(db));
         }
 
         public async Task<SpinResultDto> SpinAsync(int userId, MealType mealType)
         {
-          
+            // User kontrolü
+            var user = await _db.Set<User>().FindAsync(userId);
+            if (user == null)
+                throw new Exception("User not found");
+
+            // Foods kontrolü
             var foods = await _db.Set<Food>()
                 .Where(f => !f.IsDeleted && f.MealType == mealType)
                 .ToListAsync();
 
-            if (!foods.Any())
-                throw new Exception("No foods available for this meal type");
+            if (foods == null || !foods.Any())
+                throw new Exception($"No foods available for {mealType}");
 
-           
+            // Weighted random selection
             var weightedFoods = new List<(Food food, int weight)>();
             foreach (var food in foods)
             {
-                int weight = food.IsFavorite ? 3 : 1;
+                int weight = food.IsFavorite ? 3 : (food.SpinWeight > 0 ? food.SpinWeight : 1);
                 weightedFoods.Add((food, weight));
             }
 
-            
             int totalWeight = weightedFoods.Sum(x => x.weight);
             int randomValue = _random.Next(totalWeight);
 
@@ -55,56 +54,100 @@ namespace LunchPicker.Application.Services
                 }
             }
 
-           
-            var restaurant = await _db.Set<Restaurant>()
-                .Where(r => r.IsActive && r.Category == selectedFood.Category)
-                .OrderBy(r => Guid.NewGuid()) // Random sırala
-                .FirstOrDefaultAsync();
+            if (selectedFood == null)
+                selectedFood = foods.First(); // Fallback
 
-         
-            var user = await _db.Set<User>().FindAsync(userId);
-            if (user != null)
+            // Restaurant seçimi (optional)
+            Restaurant? restaurant = null;
+            try
             {
-                user.TotalSpins++;
+                restaurant = await _db.Set<Restaurant>()
+                    .Where(r => r.IsActive && r.Category == selectedFood.Category)
+                    .OrderBy(r => Guid.NewGuid())
+                    .FirstOrDefaultAsync();
+            }
+            catch (Exception)
+            {
+                // Restaurant bulunamazsa sorun değil
+            }
 
-                // Streak yoxla
-                if (user.LastSpinDate?.Date == DateTime.UtcNow.Date.AddDays(-1))
+            // Kullanıcı istatistiklerini güncelle
+            user.TotalSpins++;
+
+            // Streak hesapla
+            var today = DateTime.UtcNow.Date;
+            if (user.LastSpinDate.HasValue)
+            {
+                var lastSpinDate = user.LastSpinDate.Value.Date;
+                if (lastSpinDate == today.AddDays(-1))
                 {
                     user.CurrentStreak++;
                 }
-                else if (user.LastSpinDate?.Date != DateTime.UtcNow.Date)
+                else if (lastSpinDate < today.AddDays(-1))
                 {
-                    user.CurrentStreak = 1; 
+                    user.CurrentStreak = 1;
                 }
-
-                if (user.CurrentStreak > user.MaxStreak)
-                    user.MaxStreak = user.CurrentStreak;
-
-                user.LastSpinDate = DateTime.UtcNow;
-
-               
-                int pointsEarned = 0;
-                if (user.TotalSpins % 5 == 0)
-                {
-                    pointsEarned = 50;
-                    user.RewardPoints += pointsEarned;
-                }
-
-                await _db.SaveChangesAsync();
-
-                return new SpinResultDto
-                {
-                    FoodId = selectedFood.Id,
-                    FoodName = selectedFood.Name,
-                    RestaurantId = restaurant?.Id,
-                    RestaurantName = restaurant?.Name,
-                    RestaurantAddress = restaurant?.Address,
-                    PointsEarned = pointsEarned,
-                    NewStreak = user.CurrentStreak
-                };
+                // Aynı gün içinde tekrar spin atarsa streak değişmez
+            }
+            else
+            {
+                user.CurrentStreak = 1;
             }
 
-            throw new Exception("User not found");
+            if (user.CurrentStreak > user.MaxStreak)
+                user.MaxStreak = user.CurrentStreak;
+
+            user.LastSpinDate = DateTime.UtcNow;
+
+            // Points hesapla
+            int pointsEarned = 10; // Base points
+            
+            // Streak bonus
+            if (user.CurrentStreak >= 3)
+                pointsEarned += 5;
+            if (user.CurrentStreak >= 7)
+                pointsEarned += 10;
+            
+            // Lucky bonus (random)
+            if (_random.Next(100) < 10) // 10% chance
+                pointsEarned += 20;
+
+            user.RewardPoints += pointsEarned;
+
+            await _db.SaveChangesAsync();
+
+            // SpinHistory'ye kaydet
+            try
+            {
+                var history = new SpinHistory
+                {
+                    UserId = userId,
+                    FoodId = selectedFood.Id,
+                    RestaurantId = restaurant?.Id,
+                    MealType = mealType,
+                    WasAccepted = true,
+                    SpinDate = DateTime.UtcNow,
+                    CreatedAt = DateTime.UtcNow
+                };
+                _db.Set<SpinHistory>().Add(history);
+                await _db.SaveChangesAsync();
+            }
+            catch (Exception ex)
+            {
+                // Log error but don't fail the spin
+                Console.WriteLine($"Failed to save spin history: {ex.Message}");
+            }
+
+            return new SpinResultDto
+            {
+                FoodId = selectedFood.Id,
+                FoodName = selectedFood.Name,
+                RestaurantId = restaurant?.Id,
+                RestaurantName = restaurant?.Name,
+                RestaurantAddress = restaurant?.Address,
+                PointsEarned = pointsEarned,
+                NewStreak = user.CurrentStreak
+            };
         }
 
         public async Task<IEnumerable<WheelSegmentDto>> GetWheelSegmentsAsync(int userId, MealType mealType)
@@ -113,30 +156,41 @@ namespace LunchPicker.Application.Services
                 .Where(f => !f.IsDeleted && f.MealType == mealType)
                 .ToListAsync();
 
+            if (foods == null || !foods.Any())
+                return new List<WheelSegmentDto>();
+
             return foods.Select(f => new WheelSegmentDto
             {
                 FoodId = f.Id,
                 FoodName = f.Name,
                 Category = f.Category.ToString(),
-                Weight = f.IsFavorite ? 3 : 1
+                Weight = f.IsFavorite ? 3 : (f.SpinWeight > 0 ? f.SpinWeight : 1)
             });
         }
 
         public async Task RecordSpinAsync(int userId, int foodId, int? restaurantId, MealType mealType, bool wasAccepted)
         {
-            var history = new SpinHistory
+            try
             {
-                UserId = userId,
-                FoodId = foodId,
-                RestaurantId = restaurantId,
-                MealType = mealType,
-                WasAccepted = wasAccepted,
-                SpinDate = DateTime.UtcNow,
-                CreatedAt = DateTime.UtcNow
-            };
+                var history = new SpinHistory
+                {
+                    UserId = userId,
+                    FoodId = foodId,
+                    RestaurantId = restaurantId,
+                    MealType = mealType,
+                    WasAccepted = wasAccepted,
+                    SpinDate = DateTime.UtcNow,
+                    CreatedAt = DateTime.UtcNow
+                };
 
-            _db.Set<SpinHistory>().Add(history);
-            await _db.SaveChangesAsync();
+                await _db.Set<SpinHistory>().AddAsync(history);
+                await _db.SaveChangesAsync();
+            }
+            catch (Exception ex)
+            {
+                // Log but don't throw
+                Console.WriteLine($"Failed to record spin: {ex.Message}");
+            }
         }
     }
 }

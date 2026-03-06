@@ -20,7 +20,8 @@ namespace LunchPicker.Domain.Entities
         public int? CreatedByUserId { get; set; }
         public int SpinWeight { get; set; } = 1;
 
-        // Navigation
         public User? CreatedByUser { get; set; }
+        public ICollection<RestaurantFood> RestaurantFoods { get; set; } = new List<RestaurantFood>();
+
     }
 }

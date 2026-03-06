@@ -21,5 +21,7 @@ namespace LunchPicker.Domain.Entities
         public double Rating { get; set; } = 0.0;
         public bool IsActive { get; set; } = true;
         public int SpinWeight { get; set; } = 1;
+        public ICollection<RestaurantFood> RestaurantFoods { get; set; } = new List<RestaurantFood>();
+
     }
 }

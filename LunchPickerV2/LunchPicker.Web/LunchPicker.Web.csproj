@@ -20,4 +20,8 @@
     <ProjectReference Include="..\LunchPicker.Infrastructure\LunchPicker.Infrastructure.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Views\Dashboard\" />
+  </ItemGroup>
+
 </Project>

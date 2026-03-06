@@ -139,10 +139,7 @@
       },
       "LunchPicker.Domain/1.0.0": {
         "runtime": {
-          "LunchPicker.Domain.dll": {
-            "assemblyVersion": "1.0.0.0",
-            "fileVersion": "1.0.0.0"
-          }
+          "LunchPicker.Domain.dll": {}
         }
       }
     }

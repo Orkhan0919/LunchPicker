@@ -1,1 +1,11 @@
-{"Version":1,"Hash":"TsN8SYgbs7L9JWOtauiuA1ZHiGhpVcl4tWq7L7KjMDg=","Source":"LunchPicker.API","BasePath":"_content/LunchPicker.API","Mode":"Default","ManifestType":"Build","ReferencedProjectsConfiguration":[],"DiscoveryPatterns":[],"Assets":[],"Endpoints":[]}
+{
+  "Version": 1,
+  "Hash": "KPvWIbxwZVGZKljAxybpq2bupVnN21MHhcpPD9XqQQg=",
+  "Source": "LunchPicker.API",
+  "BasePath": "_content/LunchPicker.API",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": []
+}

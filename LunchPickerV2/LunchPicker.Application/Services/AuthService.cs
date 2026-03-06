@@ -1,9 +1,3 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
 using LunchPicker.Application.DTOs;
 using LunchPicker.Application.Interfaces;
 using LunchPicker.Domain.Entities;
@@ -24,16 +18,10 @@ namespace LunchPicker.Application.Services
 
         public async Task<AuthResponseDto?> LoginAsync(LoginDto dto)
         {
-           
             var user = await _db.Set<User>()
-                .FirstOrDefaultAsync(u => u.Email == dto.Email);
+                .FirstOrDefaultAsync(u => u.Email == dto.Email && !u.IsDeleted);
 
-            
             if (user == null || !BCrypt.Net.BCrypt.Verify(dto.Password, user.PasswordHash))
-                return null;
-
-           
-            if (!user.IsActive)
                 return null;
 
             return new AuthResponseDto
@@ -41,21 +29,20 @@ namespace LunchPicker.Application.Services
                 UserId = user.Id,
                 Username = user.Username,
                 Email = user.Email,
-                Role = user.Role,
-                Token = $"simple-token-{user.Id}" 
+                Role = user.Role.ToString(),
+                IsActive = user.IsActive,  // User'dan IsActive'i al
+                Token = $"simple-token-{user.Id}"
             };
         }
 
         public async Task<AuthResponseDto> RegisterAsync(RegisterDto dto)
         {
-         
             var exists = await _db.Set<User>()
-                .AnyAsync(u => u.Email == dto.Email);
+                .AnyAsync(u => u.Email == dto.Email && !u.IsDeleted);
 
             if (exists)
                 throw new Exception("Email already in use");
 
-            
             var user = new User
             {
                 Username = dto.Username,
@@ -66,24 +53,22 @@ namespace LunchPicker.Application.Services
                 CreatedAt = DateTime.UtcNow
             };
 
-           
             _db.Set<User>().Add(user);
             await _db.SaveChangesAsync();
 
-          
             return new AuthResponseDto
             {
                 UserId = user.Id,
                 Username = user.Username,
                 Email = user.Email,
-                Role = user.Role,
+                Role = user.Role.ToString(),
+                IsActive = user.IsActive,  // User'dan IsActive'i al
                 Token = $"simple-token-{user.Id}"
             };
         }
 
         public async Task<bool> ValidateTokenAsync(string token)
         {
-            
             return await Task.FromResult(token.StartsWith("simple-token-"));
         }
     }

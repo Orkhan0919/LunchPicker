@@ -16,24 +16,24 @@ builder.Services.AddSession(options =>
 });
 
 builder.Services.AddDbContext<LunchPickerDbContext>(options =>
-    options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")));
+    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
-
+// Services
 builder.Services.AddScoped<IAuthService, AuthService>();
-builder.Services.AddScoped<IAdminService, AdminService>();
+builder.Services.AddScoped<IDecisionEngine, DecisionEngine>();
+builder.Services.AddScoped<ISpinHistoryService, SpinHistoryService>();
 builder.Services.AddScoped<IFoodService, FoodService>();
 builder.Services.AddScoped<IRestaurantService, RestaurantService>();
+builder.Services.AddScoped<IAdminService, AdminService>();
 builder.Services.AddScoped<IMealPlannerService, MealPlannerService>();
 builder.Services.AddScoped<IRewardService, RewardService>();
-builder.Services.AddScoped<ISpinHistoryService, SpinHistoryService>();
-builder.Services.AddScoped<IDecisionEngine, DecisionEngine>();
-
 
 builder.Services.AddScoped<DbContext>(provider =>
     provider.GetRequiredService<LunchPickerDbContext>());
 
 var app = builder.Build();
 
+// Database migration
 using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<LunchPickerDbContext>();

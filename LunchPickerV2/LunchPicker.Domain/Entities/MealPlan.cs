@@ -18,7 +18,6 @@ namespace LunchPicker.Domain.Entities
         public bool IsCompleted { get; set; } = false;
         public string? Notes { get; set; }
 
-        // Navigation
         public User User { get; set; } = null!;
         public Food Food { get; set; } = null!;
         public Restaurant? Restaurant { get; set; }
